@@ -47,8 +47,9 @@ template <typename LowStatePtr, typename CameraDataPtr, typename TorsoImuPtr>
 class CameraArticulation : public isaaclab::Articulation
 {
 public:
-    CameraArticulation(LowStatePtr lowstate_, CameraDataPtr cameradata_ = nullptr, TorsoImuPtr torsoimu_ = nullptr)
-    : lowstate(lowstate_), cameradata(cameradata_), torsoimu(torsoimu_)
+    CameraArticulation(LowStatePtr lowstate_, CameraDataPtr cameradata_ = nullptr, TorsoImuPtr torsoimu_ = nullptr,
+                       std::vector<float> joint_signs = {})
+    : lowstate(lowstate_), cameradata(cameradata_), torsoimu(torsoimu_), joint_signs_(joint_signs)
     {
         data.joystick = &lowstate->joystick;
         data.depth_image_buffer = std::make_unique<CircularBuffer<std::vector<float>>>(30);
@@ -71,41 +72,18 @@ public:
         data.projected_gravity_b = data.root_quat_w.conjugate() * data.GRAVITY_VEC_W;
 
         // joint positions and velocities
-        std::vector<float> joint_signs = {
-            1,
-            1,
-            -1,
-            1,
-            1,
-            -1,
-            1,
-            1,
-            -1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-        };
+        if (joint_signs_.empty()) {
+            // Default: G1 signs (backward compatible)
+            joint_signs_ = {
+                1, 1, -1, 1, 1, -1, 1, 1, -1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            };
+        }
 
         for(int i(0); i< data.joint_ids_map.size(); i++) {
-            data.joint_pos[i] = lowstate->msg_.motor_state()[data.joint_ids_map[i]].q() * joint_signs[i];
-            data.joint_vel[i] = lowstate->msg_.motor_state()[data.joint_ids_map[i]].dq() * joint_signs[i];
+            float sign = i < joint_signs_.size() ? joint_signs_[i] : 1.0f;
+            data.joint_pos[i] = lowstate->msg_.motor_state()[data.joint_ids_map[i]].q() * sign;
+            data.joint_vel[i] = lowstate->msg_.motor_state()[data.joint_ids_map[i]].dq() * sign;
         }
 
 		image_data_buffer_.resize(cameradata->msg_.width() * cameradata->msg_.height());
@@ -118,6 +96,7 @@ public:
     LowStatePtr lowstate;
     CameraDataPtr cameradata;
     TorsoImuPtr torsoimu;
+    std::vector<float> joint_signs_;
 };
 
 }

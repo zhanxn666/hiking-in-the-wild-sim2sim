@@ -5,6 +5,8 @@
 
 std::unique_ptr<LowCmd_t> FSMState::lowcmd = nullptr;
 std::shared_ptr<LowState_t> FSMState::lowstate = nullptr;
+std::shared_ptr<CameraData_t> FSMState::cameradata = nullptr;
+std::shared_ptr<TorsoImu_t> FSMState::torsoimu = nullptr;
 std::shared_ptr<Keyboard> FSMState::keyboard = nullptr;
 
 void init_fsm_state()
@@ -19,6 +21,8 @@ void init_fsm_state()
     }
     FSMState::lowcmd = std::make_unique<LowCmd_t>();
     FSMState::lowstate = std::make_shared<LowState_t>();
+    FSMState::cameradata = std::make_shared<CameraData_t>();
+    FSMState::torsoimu = std::make_shared<TorsoImu_t>();
     spdlog::info("Waiting for connection to robot...");
     FSMState::lowstate->wait_for_connection();
     spdlog::info("Connected to robot.");
@@ -42,7 +46,7 @@ int main(int argc, char** argv)
     fsm->start();
 
     std::cout << "Press [L2 + Up] to enter FixStand mode.\n";
-    std::cout << "And then press [R2 + X] to start controlling the robot.\n";
+    std::cout << "And then press [R1 + X] to start controlling the robot.\n";
 
     while (true)
     {

@@ -48,15 +48,15 @@ FSM:
     ts: [0, 3]
     qs: [
       [],
-      [ 0, -0.28, 0.79, 0, -0.28, 0.79,
-        0, 0, 0,
-        0, # reserved
-        -0.52, -0.52, 
-        0.2, 0, 0, 0.32,
-        0.2, 0, 0, 0.32,
+      [ 0.0, -0.2, 0.4, 0.0, -0.2, 0.4,
+        0.0, 0.0, 0.0,
+        0.0, # reserved
+        -0.2, -0.2,
+        0.2, -0.2, 0.0, 0.6,
+        0.2, 0.2, 0.0, 0.6,
       ]
     ]
   Velocity:
     transitions: 
       Passive: LT + B.on_pressed
-    policy_dir: ../../../logs/rsl_rl/unitree_h1_velocity
+    policy_dir: config
