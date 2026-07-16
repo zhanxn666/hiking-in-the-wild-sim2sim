@@ -23,31 +23,5 @@ cd /home/zxn/humanoid/Instinct/hiking-in-the-wild-sim2sim/unitree_rl_lab/deploy/
 ./g1_ctrl -n lo
 
 
-# 1. press [L2 + Up] to set the robot to stand up
-# 2. Click the mujoco window, and then press 8 to make the robot feet touch the ground.
-# 3. Press [R1 + X] to run the policy.
-# 4. Click the mujoco window, and then press 9 to disable the elastic band.
-
-/unitree_rl_lab/deploy/robots/h1/build$ ./h1_ctrl -n lo
- --- Unitree Robotics --- 
-     H1 Controller 
-1782809573.273554 [0]    h1_ctrl: selected interface "lo" is not multicast-capable: disabling multicast
-[2026-06-30 16:52:53.577] [info] Waiting for connection to robot...
-[2026-06-30 16:52:53.777] [info] Connected to robot.
-[2026-06-30 16:52:53.778] [info] Initializing State_Passive ...
-[2026-06-30 16:52:53.778] [info] Initializing State_FixStand ...
-[2026-06-30 16:52:53.778] [info] Initializing State_Velocity ...
-[2026-06-30 16:52:53.778] [info] Policy directory: /home/zxn/humanoid/Instinct/hiking-in-the-wild-sim2sim/unitree_rl_lab/deploy/robots/h1/config
-Warning: depth_obs size is 0, expected 4608. Padding with zeros.
-[2026-06-30 16:52:53.825] [info] FSM: Start Passive
-Press [L2 + Up] to enter FixStand mode.
-And then press [R1 + X] to start controlling the robot.
-[2026-06-30 16:52:57.198] [info] FSM: Change state from Passive to FixStand
-[2026-06-30 16:53:02.143] [info] FSM: Change state from FixStand to Velocity
-Warning: depth_obs size is 0, expected 4608. Padding with zeros.
-Warning: depth_obs size is 0, expected 4608. Padding with zeros.
-error: 528, 4608 ,-4080
-段错误 (核心已转储)
-(instinctlab) zxn@lenovo
 
 

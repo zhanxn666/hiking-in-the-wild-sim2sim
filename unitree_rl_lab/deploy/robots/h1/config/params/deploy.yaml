@@ -5,7 +5,9 @@ stiffness: [200.0, 200.0, 300.0, 200.0, 200.0, 300.0, 200.0, 200.0, 200.0, 0.0, 
 damping: [5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 0.0, 2.0, 2.0, 0.5, 0.5, 0.5,
   0.5, 0.5, 0.5, 0.5, 0.5]
 # training uses absolute joint_pos; zero default makes joint_pos_rel = absolute
-default_joint_pos: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+default_joint_pos: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+# TODO: IsaacLab standing equilibrium (knee=0.6, hip=-0.2, ankle=-0.2)
+# default_joint_pos: [0.0, -0.2, 0.6, 0.0, -0.2, 0.6, 0.0, 0.0, 0.0, 0.0, -0.2, -0.2, 0.2, -0.2, 0.0, 0.6, 0.2, 0.2, 0.0, 0.6]
 commands:
   base_velocity:
     ranges:
@@ -35,7 +37,7 @@ observations:
     clip: null
     scale: null
     history_length: 8
-  velocity_commands:
+  keyboard_velocity_commands:
     params: {}
     clip: null
     scale: null
